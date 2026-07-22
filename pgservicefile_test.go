@@ -68,3 +68,16 @@ func TestParseServicefileWithMissedServiceSection(t *testing.T) {
 	assert.Error(t, err)
 	assert.Nil(t, servicefile)
 }
+
+func TestGetServiceNotFound(t *testing.T) {
+	buf := bytes.NewBufferString(`[abc]
+host=abc.example.com
+`)
+	servicefile, err := pgservicefile.ParseServicefile(buf)
+	require.NoError(t, err)
+
+	_, err = servicefile.GetService("missing")
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "missing")
+	assert.Contains(t, err.Error(), "not found")
+}

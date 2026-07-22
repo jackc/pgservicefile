@@ -3,7 +3,6 @@ package pgservicefile
 
 import (
 	"bufio"
-	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -24,7 +23,7 @@ type Servicefile struct {
 func (sf *Servicefile) GetService(name string) (*Service, error) {
 	service, present := sf.servicesByName[name]
 	if !present {
-		return nil, errors.New("not found")
+		return nil, fmt.Errorf("service %q not found", name)
 	}
 	return service, nil
 }
